@@ -5,93 +5,149 @@ header-info-display: true
 header-info: Archive
 ---
 
-
-
 <section>
-        <div class="wrapper-16" style="margin-bottom: 64px;">
-            <h1>This archive page contains case studies and projects that are no longer maintained.</h1>
-            <p>They may be wildly out of style with the rest of this site, or just really ugly.</p>
+    <div class="wrapper-16">
+        <h1>This archive page contains case studies and projects that are no longer maintained.</h1>
+        <p>They may be wildly out of style with the rest of this site, or just really ugly.</p>
+    </div>
+</section>
+
+<div class="controls">
+    <div class="controls-section">
+        <span class="side-filter-label">Type</span>
+        <div id="type-filter" class="side-filter-options" role="group" aria-label="Type">
+            <label class="side-filter-option">
+                <input type="checkbox" class="side-filter-checkbox" value="product">
+                <span>Product</span>
+            </label>
+            <label class="side-filter-option">
+                <input type="checkbox" class="side-filter-checkbox" value="system">
+                <span>System</span>
+            </label>
+            <label class="side-filter-option">
+                <input type="checkbox" class="side-filter-checkbox" value="prototype">
+                <span>Prototype</span>
+            </label>
+            <label class="side-filter-option">
+                <input type="checkbox" class="side-filter-checkbox" value="book">
+                <span>Book</span>
+            </label>
+            <label class="side-filter-option">
+                <input type="checkbox" class="side-filter-checkbox" value="game">
+                <span>Game</span>
+            </label>
         </div>
+    </div>
 
-        <a href="/archive/knox-typography" class="archive-item">
-            <h2 class="col-full">Systematic typography addition</h2>
-            <div class="landing-item-details">
-                <p class="landing-item-details left">1Password • Typography system • 2025</p>
-                <!-- <p class="landing-item-details right"> • Design system • 2025</p> -->
-            </div>
-            <img class="padded-bg col-full" src="/images/knox-typography/landing-item-thumbnail.png" alt="">
-        </a>
-        
-        <a href="/archive/mark" class="archive-item">
-            <h2 class="col-full">Web application redesign</span></h2>
-            <div class="landing-item-details">
-                <p class="landing-item-details left">IBM • "Mark" • Feature design • 2024</p>
-                <!-- <p class="landing-item-details right"> • Feature design • 2024</p> -->
-            </div>
-            <img class="padded-bg col-full" src="/images/mark/landing-item-thumbnail.png" alt="">
-        </a>
-
-        <a href="/archive/hereafter" class="archive-item">
-            <h2>here:after <span class="landing-item-text-detail">| RGD Award</span></h2>
-            <span>
-                <p>Mobile application, winner of the 2023 RGD UX Design Award</p>
-                <p>UX design, 2023</p>
-            </span>
-            <img class="padded-bg" src="/images/hereafter/landing-item-thumbnail.png" alt="">
-        </a>
-
-        <a href="/archive/fern" class="archive-item">
-            <h2>F.E.R.N</h2>
-            <span>
-                <p>Interactive healthcare</p>
-                <p>Designing for Human Interactions course, 2023</p>
-            </span>
-            <img class="padded-bg" src="/images/fern/fern-thumbnail.png" alt="">
-        </a>
-
-        <a href="/archive/tclibrary" class="archive-item">
-            <h2>TCLIbrary</h2>
-            <span>
-                <p>Hackathon runner-up</p>
-                <p>Ada's Base hackathon "Protojam", 2022</p>
-            </span>
-            <img class="padded-bg" src="/images/tclibrary/TCLIbrary-thumbnail.png" alt="">
-        </a>
-
-        <a href="https://www.figma.com/proto/sgrpgmLIz0ekFdnJcqqwfJ?node-id=0-1&t=owhoO6TCzd7lrKPv-6" class="archive-item" target="_blank">
-            <h2>2 decades of UN SDGs</h2>
-            <span>
-                <p>Interactive data visualization</p>
-                <p>School project, 2022</p>
-            </span>
-            <img class="padded-bg" src="/images/un-stats/un-stats-thumbnail.png" alt="">
-        </a>
-
-        <div class="archive-item" style="pointer-events: none;">
-            <h2 style="color: #958D86">89 images, 32 in colour</h2>
-            <span>
-                <p style="opacity: 0.5;">Book series</p>
-                <p style="opacity: 0.5;">School project, 2022</p>
-            </span>
-            <img class="padded-bg"  style="opacity: 0.5; pointer-events: none;" src="/images/89-32/89-32-thumbnail.png" alt="">
+    <div class="controls-section">
+        <span class="side-filter-label">Industry</span>
+        <div id="industry-filter" class="side-filter-options" role="group" aria-label="Industry">
+            <label class="side-filter-option">
+                <input type="checkbox" class="side-filter-checkbox" value="social-good">
+                <span>Social good</span>
+            </label>
+            <label class="side-filter-option">
+                <input type="checkbox" class="side-filter-checkbox" value="security">
+                <span>Security</span>
+            </label>
+            <label class="side-filter-option">
+                <input type="checkbox" class="side-filter-checkbox" value="healthcare">
+                <span>Healthcare</span>
+            </label>
+            <label class="side-filter-option">
+                <input type="checkbox" class="side-filter-checkbox" value="education">
+                <span>Education</span>
+            </label>
+            <label class="side-filter-option">
+                <input type="checkbox" class="side-filter-checkbox" value="animal-welfare">
+                <span>Animal welfare</span>
+            </label>
+            <label class="side-filter-option">
+                <input type="checkbox" class="side-filter-checkbox" value="misc">
+                <span>Misc.</span>
+            </label>
         </div>
+    </div>
 
-        <div class="archive-item" style="pointer-events: none;">
-            <h2 style="color: #958D86">My Home is Nowhere</h2>
-            <p style="opacity: 0.5;">A game experience built in Unity</p>
-            <p style="opacity: 0.5;">Thesis project, 2025</p>
-            <img class="padded-bg"  style="opacity: 0.5; pointer-events: none;" src="/images/thesis/landing-item-thumbnail-cropped.png" alt="">
+    <!-- <button type="button" id="reset-btn">Reset</button> -->
+</div>
+
+<section id="archive-items">
+    <div id="no-results" hidden>
+        <h3 class="empty-state">No results</p>
+        <button type="button" id="reset-btn">Clear filters</button>
+    </div>
+
+    <a href="/archive/knox-typography" class="archive-item" data-industry="security" data-type="system">
+        <h3 class="col-full">Systematic typography addition</h3>
+        <div class="landing-item-details">
+            <p class="landing-item-details left">1Password • Typography system • 2025</p>
         </div>
-
-        <!-- <a href="/archive/invisible-man.html" class="archive-item"> -->
-        <div class="archive-item" style="pointer-events: none;">
-            <h2 style="color: #958D86">The Invisible Man</h2>
-            <span>
-                <p style="opacity: 0.5;">Game prototype in Figma</p>
-                <p style="opacity: 0.5;">When it clicked that Figma and I were meant to be, 2021</p>
-            </span>
-            <img class="padded-bg"  style="opacity: 0.5; pointer-events: none;" src="/images/invisible-man/invisible-man-thumbnail.png" alt="">
-        <!-- </a> --> 
+        <img class="padded-bg col-full" src="/images/knox-typography/landing-item-thumbnail.png" alt="">
+    </a>
+    
+    <a href="/archive/mark" class="archive-item" data-industry="education" data-type="product">
+        <h3 class="col-full">Web application redesign</span></h3>
+        <div class="landing-item-details">
+            <p class="landing-item-details left">IBM • "Mark" • Feature design • 2024</p>
         </div>
+        <img class="padded-bg col-full" src="/images/mark/landing-item-thumbnail.png" alt="">
+    </a>
 
-    </section>
+    <a href="/archive/hereafter" class="archive-item" data-industry="healthcare" data-type="product">
+        <h3>here:after <span class="landing-item-text-detail">| RGD Award</span></h3>
+        <span>
+            <p>2023 RGD UX Design Award • Mobile app • 2023</p>
+        </span>
+        <img class="padded-bg" src="/images/hereafter/landing-item-thumbnail.png" alt="">
+    </a>
+
+    <a href="/archive/fern" class="archive-item" data-industry="healthcare" data-type="prototype">
+        <h3>F.E.R.N</h3>
+        <span>
+            <p>Interactive healthcare • University • 2023</p>
+        </span>
+        <img class="padded-bg" src="/images/fern/fern-thumbnail.png" alt="">
+    </a>
+
+    <a href="/archive/tclibrary" class="archive-item" data-industry="social-good"  data-type="product">
+        <h3>TCLIbrary</h3>
+        <span>
+            <p>Runner-up at Ada's Base hackathon • Mobile app • 2022</p>
+        </span>
+        <img class="padded-bg" src="/images/tclibrary/TCLIbrary-thumbnail.png" alt="">
+    </a>
+
+    <a href="https://www.figma.com/proto/sgrpgmLIz0ekFdnJcqqwfJ?node-id=0-1&t=owhoO6TCzd7lrKPv-6" class="archive-item" data-industry="social-good"  data-type="prototype" target="_blank">
+        <h3>2 decades of UN SDGs</h3>
+        <span>
+            <p>Interactive data visualization • University • 2022</p>
+        </span>
+        <img class="padded-bg" src="/images/un-stats/un-stats-thumbnail.png" alt="">
+    </a>
+
+    <div class="archive-item" data-industry="misc" data-type="book" style="pointer-events: none;">
+        <h3 style="color: #958D86">89 images, 32 in colour</h3>
+        <span>
+            <p style="opacity: 0.5;">Book series • University • 2022</p>
+        </span>
+        <img class="padded-bg"  style="opacity: 0.5; pointer-events: none;" src="/images/89-32/89-32-thumbnail.png" alt="">
+    </div>
+
+    <div class="archive-item" data-industry="misc" data-type="game" style="pointer-events: none;">
+        <h3 style="color: #958D86">My Home is Nowhere</h3>
+        <p style="opacity: 0.5;">Game experience • Thesis project • 2025</p>
+        <img class="padded-bg"  style="opacity: 0.5; pointer-events: none;" src="/images/thesis/landing-item-thumbnail-cropped.png" alt="">
+    </div>
+
+    <!-- <a href="/archive/invisible-man.html" class="archive-item" data-industry=""> -->
+    <div class="archive-item" data-industry="misc" data-type="game" style="pointer-events: none;">
+        <h3 style="color: #958D86">The Invisible Man</h3>
+        <span>
+            <p style="opacity: 0.5;">Game prototype in Figma • University • 2021</p>
+        </span>
+        <img class="padded-bg"  style="opacity: 0.5; pointer-events: none;" src="/images/invisible-man/invisible-man-thumbnail.png" alt="">
+    <!-- </a> --> 
+    </div>
+</section>
+

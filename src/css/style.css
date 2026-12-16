@@ -5,6 +5,10 @@
   background-color: transparent;
   scroll-behavior: smooth;
 }
+*:focus-visible {
+  outline: 2px solid #E63223;
+  outline-offset: 2px;
+}
 
 body {
   background-color: #FBFAF9;
@@ -57,10 +61,10 @@ h3, .landing-item > h2, .archive-item > h2 {
   line-height: 135%; /* 122.222% */
   letter-spacing: 0.5px;
   color: #38220C;
-  margin: -10px 0 -7px 0;
+  margin: 0px 0 -7px 0;
 }
 
-h4 {
+h4, .side-filter-label {
   color: #38220C;
   font-family: newsreader, sans-serif;
   font-size: 18px;
@@ -81,7 +85,7 @@ h5 {
   text-transform: uppercase;
 }
 
-body, p, ul, ol, li {
+body, p, ul, ol, li, button {
   color: #38220C;
   font-family: neue-haas-grotesk-display, sans-serif;
   font-size: 15.4px;
@@ -90,7 +94,7 @@ body, p, ul, ol, li {
   line-height: 26px; /* 162.5% */
   letter-spacing: 0.85px;
 }
-body.caption, p.caption, ul.caption, ol.caption, li.caption {
+body.caption, p.caption, ul.caption, ol.caption, li.caption, button.caption {
   font-family: "Source Code Pro";
   font-size: 12px;
   font-style: normal;
@@ -99,7 +103,7 @@ body.caption, p.caption, ul.caption, ol.caption, li.caption {
   letter-spacing: -0.12px;
   text-transform: uppercase;
 }
-body b, p b, ul b, ol b, li b {
+body b, p b, ul b, ol b, li b, button b {
   font-weight: 400;
 }
 
@@ -200,6 +204,16 @@ p a:link, h3 a:link, h2 > a, li a:link {
     color: #E63223;
     transition: text-decoration-color 100ms ease-in-out;
   }
+}
+
+button {
+  border: 1px #DBD6D2 solid;
+  background-color: #FBFAF9;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #EDEAE8;
 }
 
 header {
@@ -332,7 +346,7 @@ main > section {
   -moz-column-gap: 48px;
        column-gap: 48px;
   row-gap: 16px;
-  margin-bottom: 222px;
+  margin-bottom: 18vh;
   padding-top: 10rem;
   margin-bottom: 0;
 }
@@ -540,11 +554,6 @@ section.hero .hero-content .headline .col-left, section.hero .hero-content .head
   color: #736D68;
 }
 
-.archive {
-  grid-template-columns: subgrid;
-  grid-column: 3/11;
-}
-
 .archive-item {
   display: flex;
   flex-direction: column;
@@ -559,6 +568,108 @@ section.hero .hero-content .headline .col-left, section.hero .hero-content .head
   aspect-ratio: 3/2;
   -o-object-fit: contain;
      object-fit: contain;
+}
+
+.controls {
+  row-gap: 24px;
+  position: sticky;
+  top: 0;
+  grid-column: 1/3;
+  height: -moz-min-content;
+  height: min-content;
+  padding-top: 18vh;
+  display: flex;
+  flex-direction: column;
+  transition: all 150ms ease-in;
+}
+.controls-section {
+  gap: 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.side-filter-options {
+  display: flex;
+  flex-direction: column;
+}
+
+.side-filter-checkbox {
+  margin: 0;
+  cursor: pointer;
+  display: block;
+  position: relative;
+}
+
+.side-filter-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  display: flex;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  width: -moz-fit-content;
+  width: fit-content;
+  margin-bottom: 4px;
+}
+
+.side-filter-checkbox {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+       appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid #7e746f;
+  border-radius: 4px;
+  background: #FBFAF9;
+  cursor: inherit;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.side-filter-option:hover .side-filter-checkbox:not(:disabled) {
+  background: #d9d2ce;
+}
+
+.side-filter-checkbox:checked {
+  background: #7e746f;
+}
+
+.side-filter-option:hover .side-filter-checkbox:checked:not(:disabled) {
+  background: #b7afa9;
+}
+
+.side-filter-checkbox:checked::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 8px;
+  height: 8px;
+  clip-path: polygon(14% 52%, 0% 66%, 38% 100%, 100% 14%, 84% 0%, 38% 68%);
+  background: #FBFAF9;
+}
+
+.side-filter-checkbox:focus-visible {
+  outline: 2px solid #E63223;
+  outline-offset: 2px;
+}
+
+.side-filter-checkbox:disabled,
+.side-filter-checkbox:disabled + span {
+  opacity: 0.4;
+}
+
+.side-filter-option:has(.side-filter-checkbox:disabled) {
+  cursor: not-allowed;
+}
+
+.hidden {
+  display: none;
 }
 
 .landing-item {
