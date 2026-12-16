@@ -226,25 +226,59 @@ $('a, .header-text-left').hover(function(){
 });
 
 
+// side filter functions
 
-// window.addEventListener("load", (event) => {
+const typeFilter = document.getElementById('type-filter');
+const industryFilter = document.getElementById('industry-filter');
+const resetBtn = document.getElementById('reset-btn');
+const itemCards = document.querySelectorAll('.archive-item');
+const noResults = document.getElementById('no-results');
 
-//   var sections = document.querySelectorAll("main > *");
-//   console.log(sections);
+function getCheckboxes(container) {
+  return container ? Array.from(container.querySelectorAll('.side-filter-checkbox')) : [];
+}
 
-//   var lastContent = sections[sections.length-2].lastElementChild;
-//   console.log(lastContent)
+function getSelectedValues(container) {
+  return getCheckboxes(container)
+    .filter(input => input.checked)
+    .map(input => input.value);
+}
 
-//   let lastContentPaddingTopPx = window.getComputedStyle(document.getElementById('toc'), null).getPropertyValue('padding-top');
-//   let lastContentPaddingTop = parseFloat(lastContentPaddingTopPx)
-//   // 25vh in css
-  
-//   let heightOfLastContent = lastContent.getBoundingClientRect().height - lastContentPaddingTop;
+function applyFilters() {
+  const activeTypes = getSelectedValues(typeFilter);
+  const activeIndustries = getSelectedValues(industryFilter);
 
-//   let footerHeight = document.getElementsByTagName('footer')[0].offsetHeight
+  let itemsVisible = 0;
 
-//   // let lastContentPaddingBottom = document.documentElement.clientHeight - heightOfLastContent - lastContentPaddingTop - footerHeight;
-//   let lastContentPaddingBottom = document.documentElement.clientHeight - heightOfLastContent - lastContentPaddingTop - footerHeight;
+  itemCards.forEach(card => {
+    const cardType = card.dataset.type;
+    const cardIndustry = card.dataset.industry;
 
-//   lastContent.style.paddingBottom = lastContentPaddingBottom +'px';
-// });
+    const typeMatch = activeTypes.length === 0 || activeTypes.includes(cardType);
+    const industryMatch = activeIndustries.length === 0 || activeIndustries.includes(cardIndustry);
+
+    if (typeMatch && industryMatch) {
+      card.classList.remove('hidden');
+      itemsVisible++;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+
+  if (noResults) {
+    noResults.style.display = itemsVisible === 0 ? 'block' : 'none';
+  }
+}
+
+function resetAll() {
+  [...getCheckboxes(typeFilter), ...getCheckboxes(industryFilter)].forEach(input => {
+    input.checked = false;
+  });
+  applyFilters();
+}
+
+typeFilter?.addEventListener('change', applyFilters);
+industryFilter?.addEventListener('change', applyFilters);
+resetBtn?.addEventListener('click', resetAll);
+
+applyFilters();
